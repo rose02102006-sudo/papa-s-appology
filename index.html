@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My  Bruce💒 🐼</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fde8f0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── SCREENS ── */
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .screen.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ── SCREEN 1 ── */
+  #s1 { background: linear-gradient(160deg, #fce4ec 0%, #f8bbd0 50%, #fce4ec 100%); }
+
+  .panda-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin-bottom: 18px;
+  }
+  .panda {
+    font-size: 140px;
+    line-height: 1;
+    filter: drop-shadow(0 8px 24px rgba(180,0,60,0.18));
+    animation: sway 2.8s ease-in-out infinite;
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+
+  .tear {
+    position: absolute;
+    font-size: 28px;
+    animation: fall 1.8s ease-in infinite;
+  }
+  .tear:nth-child(2) { top: 100px; left: 48px; animation-delay: 0s; }
+  .tear:nth-child(3) { top: 100px; right: 44px; animation-delay: 0.5s; }
+  @keyframes fall {
+    0%   { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(50px); }
+  }
+
+  .rose { position: absolute; bottom: 0; right: -10px; font-size: 52px; animation: roseFloat 2s ease-in-out infinite; }
+  @keyframes roseFloat { 0%,100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-8px); } }
+
+  .title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(22px, 6vw, 34px);
+    color: #c2185b;
+    text-align: center;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(194,24,91,0.2);
+  }
+  .subtitle {
+    font-size: clamp(14px, 3.5vw, 17px);
+    color: #880e4f;
+    text-align: center;
+    margin-bottom: 28px;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+
+  .btns { display: flex; gap: 20px; align-items: center; position: relative; min-height: 64px; }
+
+  .btn-yes, .btn-no {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 38px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, #e91e63, #f06292);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(233,30,99,0.45);
+  }
+  .btn-yes:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(233,30,99,0.55); }
+
+  .btn-no {
+    background: #fff;
+    color: #e91e63;
+    border: 2.5px solid #f48fb1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: relative;
+    transition: all 0.25s;
+  }
+  .btn-no:hover { transform: scale(1.05); }
+  .btn-no.hidden { display: none; }
+
+  .no-msg {
+    font-size: clamp(13px, 3vw, 15px);
+    color: #ad1457;
+    text-align: center;
+    margin-top: 14px;
+    max-width: 280px;
+    line-height: 1.5;
+    min-height: 44px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── SCREEN 2 ── */
+  #s2 { background: linear-gradient(160deg, #e8f5e9 0%, #c8e6c9 50%, #e8f5e9 100%); }
+
+  .heart-rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-rain span {
+    position: absolute;
+    top: -40px;
+    font-size: 22px;
+    animation: heartFall linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes heartFall {
+    0%   { top: -40px; opacity: 0.8; }
+    100% { top: 110vh; opacity: 0; }
+  }
+
+  #s2 .panda2 { font-size: 110px; animation: bounce 1.2s ease-in-out infinite; margin-bottom: 12px; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+  .love-msg {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(16px, 4.5vw, 22px);
+    color: #2e7d32;
+    text-align: center;
+    max-width: 340px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, #43a047, #66bb6a);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(67,160,71,0.45);
+    transition: transform 0.18s, box-shadow 0.18s;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-next:hover { transform: scale(1.08); }
+
+  /* ── SCREEN 3 ── */
+  #s3 { background: linear-gradient(160deg, #ede7f6 0%, #d1c4e9 50%, #ede7f6 100%); }
+
+  .ring { font-size: 90px; animation: pulse 1.5s ease-in-out infinite; margin-bottom: 10px; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+  .proposal {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(20px, 6vw, 32px);
+    color: #4a148c;
+    text-align: center;
+    max-width: 340px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(74,20,140,0.18);
+  }
+  .proposal-sub {
+    font-size: clamp(13px, 3.5vw, 16px);
+    color: #6a1b9a;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .sparkles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .sparkles span { position: absolute; font-size: 24px; animation: sparkle ease-in-out infinite; }
+  @keyframes sparkle {
+    0%,100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1.2) rotate(30deg); }
+  }
+
+  .proposal-btns { display: flex; gap: 20px; }
+
+  .btn-marry-yes {
+    background: linear-gradient(135deg, #7b1fa2, #ab47bc);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 44px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(123,31,162,0.45);
+    transition: transform 0.18s;
+  }
+  .btn-marry-yes:hover { transform: scale(1.1); }
+
+  .btn-marry-no {
+    background: #fff;
+    color: #7b1fa2;
+    border: 2.5px solid #ce93d8;
+    border-radius: 50px;
+    padding: 16px 44px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-marry-no:hover { transform: scale(1.05); }
+
+  .final-msg {
+    margin-top: 24px;
+    font-size: clamp(15px, 4vw, 20px);
+    color: #4a148c;
+    text-align: center;
+    max-width: 300px;
+    line-height: 1.6;
+    animation: fadeIn 0.5s ease;
+    font-weight: 700;
+    display: none;
+  }
+  .final-msg.show { display: block; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════ SCREEN 1 ══════════════ -->
+<div id="s1" class="screen active">
+  <div class="panda-wrap">
+    <div class="panda">🐼</div>
+    <span class="tear">💧</span>
+    <span class="tear">💧</span>
+    <div class="rose">🌹</div>
+  </div>
+
+  <h1 class="title">Baby, I'm so sorry 💔</h1>
+  <p class="subtitle">I know I hurt you and I hate myself for it.<br>Please, will you forgive me?</p>
+
+  <div class="btns">
+    <button class="btn-yes" onclick="goToScreen2()">Yes 🤍</button>
+    <button class="btn-no" id="noBtn" onclick="handleNo()">No 🫪</button>
+  </div>
+  <p class="no-msg" id="noMsg"></p>
+</div>
+
+<!-- ══════════════ SCREEN 2 ══════════════ -->
+<div id="s2" class="screen">
+  <div class="heart-rain" id="heartRain"></div>
+  <div class="panda2">🐼</div>
+  <p class="love-msg">
+    😭💕 I love you babe…<br>
+    I can't live without your touch,<br>
+    your love, your care without <em>you.</em><br>
+    I love you and I will never do this again. 💞
+  </p>
+  <button class="btn-next" onclick="goToScreen3()">One more question… 💌</button>
+</div>
+
+<!-- ══════════════ SCREEN 3 ══════════════ -->
+<div id="s3" class="screen">
+  <div class="sparkles" id="sparkles"></div>
+  <div class="ring">💍</div>
+  <h2 class="proposal">Will you marry me<br>with your whole heart? 🤍</h2>
+  <p class="proposal-sub">Infant John Praveen… this is forever. 🕊️</p>
+
+  <div class="proposal-btns" id="propBtns">
+    <button class="btn-marry-yes" onclick="sayYesToMarriage()">Yes, Please! 💍</button>
+    <button class="btn-marry-no" id="marryNoBtn" onclick="runMarryNo()">Not yet 🙈</button>
+  </div>
+
+  <p class="final-msg" id="finalMsg"></p>
+</div>
+
+<script>
+  // ── SCREEN 1 LOGIC ──
+  let noCount = 0;
+  const noBtn  = document.getElementById('noBtn');
+  const noMsg  = document.getElementById('noMsg');
+
+  function handleNo() {
+    noCount++;
+    if (noCount === 1) {
+      noMsg.textContent = "You can't do this babe, try again 🥺😘";
+      noMsg.style.animation = 'none';
+      requestAnimationFrame(() => { noMsg.style.animation = ''; noMsg.style.animation = 'fadeIn 0.4s ease'; });
+    } else if (noCount === 2) {
+      noMsg.textContent = "Are you serious babe 😭😭😭";
+      noMsg.style.animation = 'none';
+      requestAnimationFrame(() => { noMsg.style.animation = 'fadeIn 0.4s ease'; });
+    } else if (noCount >= 3) {
+      runAway();
+    }
+  }
+
+  function runAway() {
+    const btn = noBtn;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = btn.getBoundingClientRect();
+
+    btn.style.position = 'fixed';
+    btn.style.left = rect.left + 'px';
+    btn.style.top  = rect.top  + 'px';
+    btn.style.margin = '0';
+    btn.style.zIndex = '999';
+    document.body.appendChild(btn);
+
+    const randX = Math.random() * (vw - 120);
+    const randY = Math.random() * (vh - 60);
+
+    requestAnimationFrame(() => {
+      btn.style.transition = 'left 0.5s ease, top 0.5s ease';
+      btn.style.left = randX + 'px';
+      btn.style.top  = randY + 'px';
+    });
+
+    btn.onclick = runAway;
+    noMsg.textContent = "PLEASE I beg you to say YESSSS!!!! 🥺🦋";
+  }
+
+  function goToScreen2() {
+    document.getElementById('s1').classList.remove('active');
+    document.getElementById('s2').classList.add('active');
+    startHeartRain();
+  }
+
+  // ── HEART RAIN ──
+  function startHeartRain() {
+    const container = document.getElementById('heartRain');
+    const emojis = ['Sorry','🥺','💓','💞','💕','I Love you','❤️','🥰'];
+    for (let i = 0; i < 28; i++) {
+      const span = document.createElement('span');
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      const dur = 3 + Math.random() * 4;
+      const delay = Math.random() * 5;
+      span.style.animationDuration = dur + 's';
+      span.style.animationDelay = delay + 's';
+      container.appendChild(span);
+    }
+  }
+
+  function goToScreen3() {
+    document.getElementById('s2').classList.remove('active');
+    document.getElementById('s3').classList.add('active');
+    startSparkles();
+  }
+
+  // ── SPARKLES ──
+  function startSparkles() {
+    const container = document.getElementById('sparkles');
+    const emojis = ['✨','🦋','💫','🌟','🤍','🌸'];
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement('span');
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.top  = Math.random() * 100 + 'vh';
+      const dur = 1.5 + Math.random() * 2.5;
+      const delay = Math.random() * 3;
+      span.style.animationDuration = dur + 's';
+      span.style.animationDelay = delay + 's';
+      container.appendChild(span);
+    }
+  }
+
+  // ── SCREEN 3 LOGIC ──
+  let marryNoCount = 0;
+  const marryNoBtn = document.getElementById('marryNoBtn');
+  const finalMsg   = document.getElementById('finalMsg');
+
+  function runMarryNo() {
+    marryNoCount++;
+    if (marryNoCount === 1) {
+      finalMsg.textContent = "Dei olungu mariyathaiya YESS sollu da🥺🤍";
+      finalMsg.classList.add('show');
+      moveMarryNo();
+    } else {
+      moveMarryNo();
+    }
+  }
+
+  function moveMarryNo() {
+    const btn = marryNoBtn;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    if (btn.style.position !== 'fixed') {
+      const rect = btn.getBoundingClientRect();
+      btn.style.position = 'fixed';
+      btn.style.left = rect.left + 'px';
+      btn.style.top  = rect.top  + 'px';
+      btn.style.margin = '0';
+      btn.style.zIndex = '999';
+      document.body.appendChild(btn);
+    }
+
+    const randX = Math.random() * (vw - 140);
+    const randY = Math.random() * (vh - 60);
+    btn.style.transition = 'left 0.4s ease, top 0.4s ease';
+    btn.style.left = randX + 'px';
+    btn.style.top  = randY + 'px';
+  }
+
+  function sayYesToMarriage() {
+    document.getElementById('propBtns').style.display = 'none';
+    finalMsg.textContent = "YOU SAID YES!! 💍🎉 I'm the luckiest person alive! I love you forever, Infant  John Praveen! 🥰🤍✨";
+    finalMsg.classList.add('show');
+    launchConfetti();
+  }
+
+  // ── CONFETTI ──
+  function launchConfetti() {
+    const emojis = ['🎊','👩🏻‍❤️‍💋‍👨🏻','💍','🤍','✨','💐','💕','🥰'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const el = document.createElement('span');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.cssText = `
+          position: fixed;
+          left: ${Math.random() * 100}vw;
+          top: -30px;
+          font-size: ${18 + Math.random() * 18}px;
+          z-index: 9999;
+          pointer-events: none;
+          animation: heartFall ${2 + Math.random() * 2}s linear forwards;
+        `;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+      }, i * 80);
+    }
+  }
+</script>
+</body>
+</html>
